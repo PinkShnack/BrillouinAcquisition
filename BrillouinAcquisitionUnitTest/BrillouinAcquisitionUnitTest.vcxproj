@@ -140,6 +140,7 @@
     <ClCompile Include="BrillouinSettingsTest.cpp" />
     <ClCompile Include="ScanGridHelpersTest.cpp" />
     <ClCompile Include="H5bmTest.cpp" />
+    <ClCompile Include="MockCameraTest.cpp" />
     <ClCompile Include="simplemath.cpp" />
     <ClCompile Include="unwrap.cpp" />
     <ClCompile Include="xsample.cpp" />
@@ -170,7 +171,9 @@
     <Object Include="..\BrillouinAcquisition\x64\Debug\Acquisition.obj" />
     <Object Include="..\BrillouinAcquisition\x64\Debug\AcquisitionMode.obj" />
     <Object Include="..\BrillouinAcquisition\x64\Debug\Camera.obj" />
+    <Object Include="..\BrillouinAcquisition\x64\Debug\MockCamera.obj" />
     <Object Include="..\BrillouinAcquisition\x64\Debug\com.obj" />
+    <Object Include="..\BrillouinAcquisition\x64\Debug\Device.obj" />
     <Object Include="..\BrillouinAcquisition\x64\Debug\filtermount.obj" />
     <Object Include="..\BrillouinAcquisition\x64\Debug\h5bm.obj" />
     <Object Include="..\BrillouinAcquisition\x64\Debug\logger.obj" />
@@ -180,6 +183,7 @@
     <Object Include="..\BrillouinAcquisition\x64\Debug\moc_device.obj" />
     <Object Include="..\BrillouinAcquisition\x64\Debug\moc_filtermount.obj" />
     <Object Include="..\BrillouinAcquisition\x64\Debug\moc_h5bm.obj" />
+    <Object Include="..\BrillouinAcquisition\x64\Debug\moc_MockCamera.obj" />
     <Object Include="..\BrillouinAcquisition\x64\Debug\moc_NIDAQ.obj" />
     <Object Include="..\BrillouinAcquisition\x64\Debug\moc_ODTControl.obj" />
     <Object Include="..\BrillouinAcquisition\x64\Debug\moc_scancontrol.obj" />
