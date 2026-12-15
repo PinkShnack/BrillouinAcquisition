@@ -73,7 +73,7 @@
 			<PrecompiledHeader>Use</PrecompiledHeader>
 			<PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
 			<PrecompiledHeaderOutputFile>$(IntDir)$(TargetName).pch</PrecompiledHeaderOutputFile>
-			<LanguageStandard>stdcpp17</LanguageStandard>
+			<LanguageStandard>stdcpp20</LanguageStandard>
 			<AdditionalOptions>/Zc:externC- %(AdditionalOptions)</AdditionalOptions>
 			<MultiProcessorCompilation>false</MultiProcessorCompilation>
 		</ClCompile>
