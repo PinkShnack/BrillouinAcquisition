@@ -29,7 +29,15 @@
     <EXTERNAL_GSL_DIR>..\BrillouinAcquisition\external\gsl</EXTERNAL_GSL_DIR>
     <EXTERNAL_UNWRAP2_DIR>..\BrillouinAcquisition\external\unwrap2</EXTERNAL_UNWRAP2_DIR>
     <GENERATED_FILES_DIR>..\BrillouinAcquisition\GeneratedFiles</GENERATED_FILES_DIR>
+    <!-- Library name parts that differ between installs -->
+    <OPENCV_VERSION>470</OPENCV_VERSION>
+    <ANDOR_RELEASE_LIB_SUFFIX></ANDOR_RELEASE_LIB_SUFFIX>
   </PropertyGroup>
+
+  <!-- Machine-specific overrides (git-ignored). Copy ThirdPartyPaths.user.props.example to
+       ThirdPartyPaths.user.props and edit it. Must stay below the defaults above and above
+       everything that uses them below. -->
+  <Import Project="$(MSBuildThisFileDirectory)ThirdPartyPaths.user.props" Condition="Exists('$(MSBuildThisFileDirectory)ThirdPartyPaths.user.props')" />
 
   <!-- Common paths for both Debug and Release -->
   <PropertyGroup>
@@ -89,7 +97,7 @@
       $(ANDOR_SDK_DIR)\atcorem.lib;
       $(ANDOR_SDK_DIR)\atutilitym.lib;
       <!-- OpenCV debug DLL file -->
-      opencv_world470d.lib;
+      opencv_world$(OPENCV_VERSION)d.lib;
     </ThirdPartyLibs>
   </PropertyGroup>
 
@@ -101,10 +109,10 @@
 
     <ThirdPartyLibs>
       $(ThirdPartyLibsCommon);
-      $(ANDOR_SDK_DIR)\atcore.lib;
-      $(ANDOR_SDK_DIR)\atutility.lib;
+      $(ANDOR_SDK_DIR)\atcore$(ANDOR_RELEASE_LIB_SUFFIX).lib;
+      $(ANDOR_SDK_DIR)\atutility$(ANDOR_RELEASE_LIB_SUFFIX).lib;
       <!-- OpenCV normal DLL file -->
-      opencv_world470.lib;
+      opencv_world$(OPENCV_VERSION).lib;
     </ThirdPartyLibs>
   </PropertyGroup>
 
@@ -139,7 +147,7 @@
     <PostBuildCmdsDebug>
       copy "$(ANDOR_SDK_DIR)\atcorem.dll" $(TargetDir)
       copy "$(ANDOR_SDK_DIR)\atutilitym.dll" $(TargetDir)
-      copy "$(OPENCV_DIR)\x64\vc16\bin\opencv_world470d.dll" $(TargetDir)
+      copy "$(OPENCV_DIR)\x64\vc16\bin\opencv_world$(OPENCV_VERSION)d.dll" $(TargetDir)
     </PostBuildCmdsDebug>
   </PropertyGroup>
 
@@ -148,7 +156,7 @@
     <PostBuildCmdsRelease>
       copy "$(ANDOR_SDK_DIR)\atcore.dll" $(TargetDir)
       copy "$(ANDOR_SDK_DIR)\atutility.dll" $(TargetDir)
-      copy "$(OPENCV_DIR)\x64\vc16\bin\opencv_world470.dll" $(TargetDir)
+      copy "$(OPENCV_DIR)\x64\vc16\bin\opencv_world$(OPENCV_VERSION).dll" $(TargetDir)
 			copy "$(IDS_UEYE_DIR)\USB driver package\ueye_api_64.dll" $(TargetDir)
 			copy "$(SystemRoot)\System32\pvcam64.dll" $(TargetDir)
 			copy "$(SystemRoot)\System32\nicaiu.dll" $(TargetDir)

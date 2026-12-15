@@ -33,6 +33,7 @@ tags
 .DS_Store
 .directory
 *.debug
+debug_output/
 Makefile*
 *.prl
 *.app
@@ -361,3 +362,9 @@ __pycache__/
 *.btm.cs
 *.odx.cs
 *.xsd.cs
+
+# Machine-specific build paths
+commonProps/ThirdPartyPaths.user.props
+
+# AI
+CLAUDE.md
